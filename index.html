@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boubacar Baldé · Géographe – Environnementaliste</title>
+<meta name="description" content="Portfolio de Boubacar Baldé, géographe-environnementaliste et doctorant à l'École Polytechnique de Thiès : genre, résilience climatique, SIG, concertations et enquêtes au Sénégal.">
+<link rel="icon" href="https://github.com/boubacar-balde.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2a24; --muted:#5b6b63; --bg:#f6f3ec; --card:#fffdf8;
+    --green:#2f6b4f; --green-d:#1f4d38; --sand:#e7dcc4; --ocean:#2b6f8a; --line:#e3dccb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-family:Fraunces,serif;font-weight:700;color:var(--ink);font-size:1.1rem}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--green);text-decoration:none}
+
+  /* hero */
+  .hero{padding:72px 0 56px;background:
+      radial-gradient(1200px 400px at 85% -10%, rgba(43,111,138,.14), transparent 60%),
+      radial-gradient(900px 400px at -10% 110%, rgba(47,107,79,.14), transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean);background:rgba(43,111,138,.1);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:12px}
+  .hero .role{font-size:1.2rem;color:var(--green-d);font-weight:600;margin-bottom:16px}
+  .hero p.lead{color:var(--muted);font-size:1.05rem;max-width:560px;margin-bottom:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1.5px solid var(--green)}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green-d);text-decoration:none}
+  .btn.ghost{color:var(--green);background:transparent}
+  .btn.ghost:hover{background:rgba(47,107,79,.08);text-decoration:none}
+  .photo{justify-self:center;position:relative}
+  .photo img{width:300px;height:300px;object-fit:cover;border-radius:50%;border:8px solid var(--card);box-shadow:0 20px 50px rgba(29,42,36,.18)}
+  .photo .badge{position:absolute;bottom:18px;left:-10px;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:.85rem;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .photo .badge b{color:var(--green);font-size:1.2rem;display:block;font-family:Fraunces,serif}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--green)}
+  .stat span{color:var(--muted);font-size:.88rem}
+
+  section{padding:72px 0}
+  .sec-title{font-size:2rem;margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+
+  /* expertise */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(29,42,36,.08)}
+  .card .ic{font-size:1.6rem;margin-bottom:10px}
+  .card h3{font-size:1.1rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.93rem}
+
+  /* timeline */
+  .alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--sand)}
+  .item{position:relative;margin-bottom:30px}
+  .item::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--card);box-shadow:0 0 0 2px var(--green)}
+  .item .date{font-size:.82rem;font-weight:600;color:var(--ocean);text-transform:uppercase;letter-spacing:.05em}
+  .item h3{font-size:1.15rem;margin:2px 0}
+  .item .org{color:var(--green-d);font-weight:600;font-size:.93rem;margin-bottom:6px}
+  .item ul{color:var(--muted);font-size:.93rem;padding-left:18px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag{background:rgba(47,107,79,.09);color:var(--green-d);padding:5px 12px;border-radius:99px;font-size:.85rem;font-weight:500}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .edu .card .date{font-size:.82rem;font-weight:600;color:var(--ocean)}
+  .certs{margin-top:28px}
+  .certs li{list-style:none;padding:12px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:16px;font-size:.95rem}
+  .certs li span{color:var(--muted);white-space:nowrap}
+
+  /* languages */
+  .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lang{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .lang b{display:block;margin-bottom:8px}
+  .bar{height:8px;background:var(--sand);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--ocean));border-radius:99px}
+  .lang small{color:var(--muted);display:block;margin-top:6px}
+
+  /* contact */
+  .contact{background:var(--green-d);color:#eef4f0;text-align:center}
+  .contact h2{color:#fff;font-size:2.2rem;margin-bottom:12px}
+  .contact p{color:#cfe0d6;max-width:560px;margin:0 auto 28px}
+  .contact .btn.primary{background:#fff;color:var(--green-d);border-color:#fff}
+  .contact .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  .contact .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  .contact .btns{justify-content:center}
+  footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .btns{justify-content:center}
+    .photo{order:-1}
+    .photo img{width:220px;height:220px}
+    .stats,.langs{grid-template-columns:repeat(2,1fr)}
+    .grid3,.skills,.edu{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Boubacar Baldé</a>
+    <ul>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Expériences</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="apropos">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">📍 Dakar, Sénégal</span>
+      <h1>Boubacar Baldé</h1>
+      <div class="role">Géographe – Environnementaliste · Doctorant à l'École Polytechnique de Thiès</div>
+      <p class="lead">Titulaire d'un Master en évaluation environnementale et d'un Master en gestion intégrée des zones côtières, je réalise depuis 2019 au Sénégal des études de référence, des diagnostics participatifs et des enquêtes socio-économiques, souvent avec une analyse genre : de la conception des outils de collecte à la restitution des résultats.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:boubacarbobs@gmail.com">✉️ Me contacter</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/boubacar-bobs-balde-796519457/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/boubacar-balde" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://github.com/boubacar-balde.png" alt="Photo de Boubacar Baldé">
+      <div class="badge"><b>Depuis 2019</b>études de terrain au Sénégal</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>7+</b><span>années d'expérience terrain</span></div>
+    <div class="stat"><b>40</b><span>enquêteurs formés sur une seule mission</span></div>
+    <div class="stat"><b>15+</b><span>missions d'études et de conseil</span></div>
+    <div class="stat"><b>4</b><span>langues de travail</span></div>
+  </div>
+</div>
+
+<section id="expertise">
+  <div class="wrap">
+    <h2 class="sec-title">Domaines d'expertise</h2>
+    <p class="sec-sub">Genre, résilience climatique et gestion des zones côtières, avec une approche participative ancrée dans les territoires.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">🔎</div><h3>Études de base & diagnostics</h3><p>Études de référence et diagnostics territoriaux participatifs.</p></div>
+      <div class="card"><div class="ic">📋</div><h3>Enquêtes socio-économiques</h3><p>Conception et déploiement d'enquêtes numériques avec KoboCollect et Sphinx.</p></div>
+      <div class="card"><div class="ic">🌱</div><h3>Genre & résilience climatique</h3><p>Analyse genre, inclusion et adaptation au changement climatique.</p></div>
+      <div class="card"><div class="ic">👥</div><h3>Formation d'enquêteurs</h3><p>Formation, supervision et contrôle qualité des équipes de terrain.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Données & suivi-évaluation</h3><p>Traitement et analyse des données, indicateurs et cadres logiques.</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>Concertation</h3><p>Mobilisation communautaire et cartographie des parties prenantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap">
+    <h2 class="sec-title">Expériences professionnelles</h2>
+    <p class="sec-sub">Des missions de conseil pour des ONG, des bureaux d'études et des partenaires techniques.</p>
+    <div class="timeline">
+      <div class="item"><div class="date">Nov. – Déc. 2026</div><h3>Consultant</h3><div class="org">Practical Action</div>
+        <ul><li>Élaboration des outils de collecte et conduite d'entretiens bilatéraux</li><li>Traitement des données et atelier de restitution</li></ul></div>
+      <div class="item"><div class="date">Oct. – Nov. 2026</div><h3>Consultant : Fair Work Monitor, travail décent dans la filière horticole</h3><div class="org">UDTS / CNV Internationaal · Niayes et vallée du fleuve Sénégal</div>
+        <ul><li>Document de cadrage et conception des outils de collecte</li><li>Formation de 40 enquêteurs, dont la prise en main de KoboCollect</li><li>Supervision de la collecte, traitement des données et restitution</li></ul></div>
+      <div class="item"><div class="date">Juin – Oct. 2026</div><h3>Consultant : évaluation du programme AdaptAction</h3><div class="org">SEPIA-Conseils · Sénégal</div>
+        <ul><li>Analyse des politiques, programmes et projets d'adaptation du Sénégal</li><li>Rédaction sur la gouvernance et l'inclusion du genre, animation de la restitution</li></ul></div>
+      <div class="item"><div class="date">Avril 2026</div><h3>Consultant : standards environnementaux, sociaux et climatiques (ESG)</h3><div class="org">CLEAR-CESAG</div>
+        <ul><li>Matrice de collecte des standards environnementaux et matrice simplifiée du bilan carbone</li></ul></div>
+      <div class="item"><div class="date">Avr. – Juil. 2025</div><h3>Consultant : contribution des femmes à la préservation des ressources naturelles</h3><div class="org">Enda Graf Sahel – GIDEL · Delta du Saloum</div>
+        <ul><li>Outils de collecte, supervision des missions de terrain</li><li>Analyse quantitative des données socio-environnementales et rapport final</li></ul></div>
+      <div class="item"><div class="date">Déc. 2024 – Janv. 2025</div><h3>Assistant en ingénierie sociale</h3><div class="org">Sahélienne Ingénierie Qualité (SIQ)</div>
+        <ul><li>Réunions de concertation, suivi des indicateurs et rapports de suivi-évaluation</li></ul></div>
+      <div class="item"><div class="date">Oct. 2024</div><h3>Assistant : Plan de Résilience Climatique de Saint-Louis</h3><div class="org">SEPIA-Conseils · Saint-Louis</div>
+        <ul><li>Ateliers de diagnostic territorial participatif et analyse des risques naturels</li></ul></div>
+      <div class="item"><div class="date">Juin 2024</div><h3>Prestataire : cartographie des acteurs DSSR (Projet SANSAS)</h3><div class="org">Mbour et Sédhiou</div>
+        <ul><li>Formation des équipes sur KoboCollect et Sphinx, supervision et contrôle qualité</li></ul></div>
+      <div class="item"><div class="date">Juin – Oct. 2023</div><h3>Superviseur d'équipes terrain & gestionnaire de base de données</h3><div class="org">CEDDA · 11 villes du Nord Sénégal</div>
+        <ul><li>Outils d'évaluation des impacts du programme de modernisation urbaine</li><li>Formation de 15+ enquêteurs et contribution aux rapports d'EIES</li></ul></div>
+      <div class="item"><div class="date">2019 – 2022</div><h3>Missions d'assistant et d'enquêteur</h3><div class="org">SUEZ Consulting · FAO / ONG-PAEDD · SEPIA – CC-RADE · OSIRIS / MEDD · MRI CODESRIA</div>
+        <ul><li>GIZC et changement climatique, cartographie des marchés territoriaux, étude Genre & Climat (PNA-FEM), services écosystémiques en Casamance</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <h2 class="sec-title">Compétences techniques</h2>
+    <p class="sec-sub">Des outils de terrain à l'analyse cartographique.</p>
+    <div class="skills">
+      <div class="card"><h3>🗺️ SIG & cartographie</h3><div class="tags"><span class="tag">ArcGIS</span><span class="tag">Cartes thématiques</span><span class="tag">Occupation du sol</span><span class="tag">Réseau hydrographique</span><span class="tag">GPS</span></div></div>
+      <div class="card"><h3>📥 Collecte & analyse de données</h3><div class="tags"><span class="tag">KoboCollect / KoboToolbox</span><span class="tag">Sphinx</span><span class="tag">Excel avancé</span><span class="tag">IRaMuTeQ</span><span class="tag">Méthodes quantitatives & qualitatives</span><span class="tag">Méthodes participatives</span></div></div>
+      <div class="card"><h3>📈 Suivi-évaluation</h3><div class="tags"><span class="tag">Bases de données</span><span class="tag">Indicateurs</span><span class="tag">SWOT</span><span class="tag">PESTEL</span><span class="tag">Cadres logiques</span></div></div>
+      <div class="card"><h3>💻 Bureautique</h3><div class="tags"><span class="tag">Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Vue (cartes conceptuelles)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="formation">
+  <div class="wrap">
+    <h2 class="sec-title">Formation</h2>
+    <p class="sec-sub">Un parcours en géographie, environnement et résilience climatique.</p>
+    <div class="edu">
+      <div class="card"><div class="date">Depuis 2025</div><h3>Doctorat Eau-Environnement-Résilience climatique</h3><p>École Polytechnique de Thiès</p></div>
+      <div class="card"><div class="date">2023</div><h3>Master Évaluation environnementale et conduite de projet</h3><p>CEDDA (Centre Africain pour l'Environnement et le Développement Durable)</p></div>
+      <div class="card"><div class="date">2017 – 2018</div><h3>Master Géographie, Gestion intégrée des zones côtières</h3><p>Université Cheikh Anta Diop de Dakar (UCAD)</p></div>
+      <div class="card"><div class="date">2014 – 2015</div><h3>Licence Géographie physique (option hydrologie)</h3><p>Université Cheikh Anta Diop de Dakar (UCAD)</p></div>
+    </div>
+    <ul class="certs">
+      <li>Certificat : Analyse décisionnelle basée sur le risque climatique (CRIDA) – ICIWaRM & UNESCO<span>2025</span></li>
+      <li>Certificat : Suivi et surveillance environnementale de chantier – CEDDA<span>2024</span></li>
+      <li>Secrétaire général : Foire Innovation Communautaire Résilience et Adaptation – PMF-FEM Sénégal<span>2023</span></li>
+      <li>Coordination terrain : capitalisation des pratiques de résilience climatique des femmes – LEAD WOMEN<span>2022 – 2023</span></li>
+      <li>Certificat : Économie et gestion de l'environnement et des ressources naturelles – Université Senghor (IFDD)<span>2020</span></li>
+      <li>Certificat : Évaluation environnementale des politiques et projets de développement – Université Senghor (IFDD)<span>2020</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">Langues</h2>
+    <p class="sec-sub">Un atout pour travailler directement avec les communautés.</p>
+    <div class="langs">
+      <div class="lang"><b>Poular</b><div class="bar"><i style="width:100%"></i></div><small>Langue maternelle</small></div>
+      <div class="lang"><b>Français</b><div class="bar"><i style="width:95%"></i></div><small>Excellent</small></div>
+      <div class="lang"><b>Wolof</b><div class="bar"><i style="width:85%"></i></div><small>Courant</small></div>
+      <div class="lang"><b>Anglais</b><div class="bar"><i style="width:55%"></i></div><small>Intermédiaire</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble</h2>
+    <p>Disponible pour des missions d'études, d'évaluation environnementale, d'enquêtes et de concertation au Sénégal.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:boubacarbobs@gmail.com">boubacarbobs@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/boubacar-bobs-balde-796519457/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/boubacar-balde" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Boubacar Baldé · Géographe – Environnementaliste</footer>
+
+</body>
+</html>
